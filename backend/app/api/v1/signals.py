@@ -12,7 +12,8 @@ from app.db.session import get_db
 from app.ml.anomaly_detection.detectors import DetectorConfig, score_series
 from app.ml.forecasting.models import forecast
 from app.ml.preprocessing.series import to_weekly
-from app.models import DataSource, GeographicArea, Investigation, Pathogen, SignalDetection, SignalModel, SurveillanceObservation as Obs, SurveillanceSite
+from app.models import DataSource, GeographicArea, Investigation, Pathogen, SignalDetection, SignalModel, SurveillanceSite
+from app.models import SurveillanceObservation as Obs
 from app.services.detection import SUM_UNITS, job_run_detection, related_signals
 from app.services.serializers import observation_dict
 from app.tasks.queue import enqueue

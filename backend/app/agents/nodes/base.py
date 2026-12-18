@@ -5,8 +5,8 @@ import logging
 import time
 import traceback
 import uuid
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable
 
 from pydantic import ValidationError
 from sqlalchemy.orm import Session
@@ -36,6 +36,8 @@ class AgentEnv:
     investigation: Investigation
     run_group: uuid.UUID
     use_llm_summaries: bool = True
+    architecture: str = "D"  # A rules | B single agent | C multi-agent | D multi-agent + verification + sampling
+    excluded_streams: tuple = ()
 
 
 def execute(env: AgentEnv, name: str, state: InvestigationState, fn: Callable[[AgentEnv, InvestigationState], AgentOutput],

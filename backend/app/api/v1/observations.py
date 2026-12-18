@@ -8,8 +8,14 @@ from app.api.deps import Context, Page, paginate, pagination, require
 from app.core.errors import NotFound
 from app.db.session import get_db
 from app.models import (
-    DataSource, EvidenceItem, GeographicArea, Investigation, Pathogen, SurveillanceObservation as Obs, SurveillanceSite,
+    DataSource,
+    EvidenceItem,
+    GeographicArea,
+    Investigation,
+    Pathogen,
+    SurveillanceSite,
 )
+from app.models import SurveillanceObservation as Obs
 from app.services.serializers import observation_dict, site_dict
 
 router = APIRouter(tags=["observations"])

@@ -31,7 +31,6 @@ def assess(state: InvestigationState) -> tuple[list[HypothesisOut], dict, list[d
     geo_iso = [c for c, e in ev.items() if e["group"] == "geo:cooccurrence" and e["classification"] == "CONTRADICTING"]
     peer_against = [c for c, e in ev.items() if str(e["group"] or "").startswith("peer:") and e["classification"] == "CONTRADICTING"]
     peer_for = [c for c, e in ev.items() if str(e["group"] or "").startswith("peer:") and e["classification"] == "SUPPORTING"]
-    reporting = [c for c, e in ev.items() if str(e["group"] or "").startswith("reporting")]
     testing_change = [f["evidence_codes"][0] for f in findings if f["metrics"].get("testing_change")]
     testing_stable = [f["evidence_codes"][0] for f in findings if f["metrics"].get("testing_change") is False]
     delay = [f["evidence_codes"][0] for f in findings if (f["metrics"].get("median_delay_days") or 0) >= 10]

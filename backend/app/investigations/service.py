@@ -67,7 +67,8 @@ def create_manual(db: Session, org_id: uuid.UUID, *, title: str, objective: str,
     return inv
 
 
-def run_investigation(db: Session, inv: Investigation, user=None, use_llm: bool = True, llm: LLMClient | None = None) -> Investigation:
+def run_investigation(db: Session, inv: Investigation, user=None, use_llm: bool = True, llm: LLMClient | None = None,
+                      architecture: str = "D", excluded_streams: tuple = ()) -> Investigation:
     if inv.status not in RUNNABLE:
         raise AppError("not_runnable", f"Investigations in status {inv.status} cannot be re-run", 409)
     inv.status = "AGENTS_RUNNING"
@@ -76,7 +77,8 @@ def run_investigation(db: Session, inv: Investigation, user=None, use_llm: bool 
     db.commit()
     llm = llm or LLMClient()
     run_group = uuid.uuid4()
-    env = AgentEnv(db=db, tools=ToolBox(db, inv.organization_id, inv.id), llm=llm, investigation=inv, run_group=run_group, use_llm_summaries=use_llm)
+    env = AgentEnv(db=db, tools=ToolBox(db, inv.organization_id, inv.id), llm=llm, investigation=inv, run_group=run_group, use_llm_summaries=use_llm,
+                   architecture=architecture, excluded_streams=tuple(excluded_streams))
 
     def finalize(state):
         hyps = state.get("competing_hypotheses", [])
@@ -103,7 +105,7 @@ def run_investigation(db: Session, inv: Investigation, user=None, use_llm: bool 
             "missing_information": _dedupe_missing(state.get("missing_information", [])), "sampling_recommendations": state.get("sampling_recommendations", []),
             "planned_agents": state.get("planned_agents", []), "completed_agents": state.get("completed_agents", []),
             "failed_agents": state.get("failed_agents", []), "skipped_agents": state.get("skipped_agents", []),
-            "routing_rationale": state.get("routing_rationale", []), "is_synthetic": state.get("is_synthetic", False),
+            "routing_rationale": state.get("routing_rationale", []), "is_synthetic": state.get("is_synthetic", False), "architecture": architecture,
             "disclaimer": "Decision support only. Statistical anomalies and agent findings are not outbreak confirmation and require qualified human review.",
         }
         inv.verification_status = state.get("verification_status")

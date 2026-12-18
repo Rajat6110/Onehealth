@@ -11,8 +11,17 @@ from sqlalchemy.orm import Session
 from app.core.config import get_settings
 from app.core.security import hash_password
 from app.models import (
-    AnimalSpecies, DataSource, GeographicArea, ModelRegistry, Organization, OrganizationMember, Pathogen, PathogenTaxonomy,
-    Role, SignalModel, User,
+    AnimalSpecies,
+    DataSource,
+    GeographicArea,
+    ModelRegistry,
+    Organization,
+    OrganizationMember,
+    Pathogen,
+    PathogenTaxonomy,
+    Role,
+    SignalModel,
+    User,
 )
 from app.services import reference_data as ref
 from app.services.identity import ensure_roles
@@ -93,7 +102,7 @@ def seed_reference(db: Session) -> None:
     if not db.get(GeographicArea, "IN"):
         db.add(GeographicArea(id="IN", name="India", level="country", country_code="IND", latitude=22.0, longitude=79.0, centroid=_point(22.0, 79.0)))
     db.flush()
-    for abbr, name, fips, lat, lon in ref.US_STATES:
+    for abbr, name, _fips, lat, lon in ref.US_STATES:
         aid = f"US-{abbr}"
         if not db.get(GeographicArea, aid):
             db.add(GeographicArea(id=aid, name=name, level="state", parent_id="US", country_code="USA", latitude=lat, longitude=lon, centroid=_point(lat, lon)))
@@ -107,6 +116,7 @@ def seed_reference(db: Session) -> None:
     for name, version, method, params, desc in DETECTORS:
         if not db.query(SignalModel).filter_by(name=name, version=version).first():
             db.add(SignalModel(name=name, version=version, method=method, params=params, description=desc))
+        if not db.query(ModelRegistry).filter_by(name=name, version=version, model_type="detector").first():
             db.add(ModelRegistry(name=name, version=version, model_type="detector", params=params, status="PRODUCTION" if name == "ensemble" else "CANDIDATE", description=desc))
     db.flush()
 

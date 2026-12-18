@@ -5,7 +5,7 @@ import logging
 import math
 import uuid
 from collections import defaultdict
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import numpy as np
 from sqlalchemy import func, select
@@ -15,7 +15,8 @@ from app.db.base import utcnow
 from app.ml.anomaly_detection.detectors import METHODS, DetectorConfig, flagged_runs, score_series
 from app.ml.anomaly_detection.uncertainty import breakdown
 from app.ml.preprocessing.series import to_weekly
-from app.models import Alert, DataSource, GeographicArea, SignalDetection, SignalModel, SurveillanceObservation as Obs, SurveillanceSite
+from app.models import Alert, DataSource, GeographicArea, SignalDetection, SignalModel, SurveillanceSite
+from app.models import SurveillanceObservation as Obs
 
 log = logging.getLogger("sentinel.detection")
 SUM_UNITS = {"cases", "outbreaks", "sequences", "isolates", "count", "events", "animals_affected", "tests"}
@@ -27,7 +28,7 @@ def series_key(obs_type: str, pathogen: str | None, site_id, area: str | None, s
 
 
 def next_code(db: Session, prefix: str, model, org_id) -> str:
-    year = datetime.now(timezone.utc).year
+    year = datetime.now(UTC).year
     n = db.query(func.count()).select_from(model).filter(model.organization_id == org_id).scalar() or 0
     while True:
         n += 1
@@ -102,8 +103,8 @@ def run_detection(db: Session, org_id: uuid.UUID, lookback_weeks: int = 8, cfg: 
                             values_window=s.values[max(0, a - 4): b + 1], history_observed=int(np.sum(~np.isnan(s.values[:a]))),
                             quality_flags=_all_flags(g, s, a, b), source_reliability=src.reliability_score if src else 0.5,
                             coordinate_precision=precision, persistence_weeks=b - a + 1, notes=sc.notes)
-            window_start = s.dates[a].to_pydatetime().replace(tzinfo=timezone.utc)
-            window_end = s.dates[b].to_pydatetime().replace(tzinfo=timezone.utc)
+            window_start = s.dates[a].to_pydatetime().replace(tzinfo=UTC)
+            window_end = s.dates[b].to_pydatetime().replace(tzinfo=UTC)
             existing = (db.query(SignalDetection).filter(SignalDetection.organization_id == org_id, SignalDetection.series_key == key,
                                                          SignalDetection.window_end >= window_start - timedelta(days=14))
                         .order_by(SignalDetection.window_end.desc()).first())

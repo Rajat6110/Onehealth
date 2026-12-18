@@ -48,8 +48,18 @@ def plan(env: AgentEnv, state: InvestigationState) -> AgentOutput:
                 rationale.append(f"{agent}: {n} {stream} observation(s) in scope")
         elif agent not in planned and not any(x["agent"] == agent for x in skipped):
             skipped.append({"agent": agent, "reason": f"no {stream} data in scope"})
+    if env.excluded_streams:
+        for stream in env.excluded_streams:
+            agent = STREAM_AGENT.get(stream)
+            if agent in planned and not any(STREAM_AGENT[s2] == agent and s2 not in env.excluded_streams and avail.get(s2) for s2 in STREAM_AGENT):
+                planned.remove(agent)
+                skipped.append({"agent": agent, "reason": f"{stream} source unavailable (robustness experiment)"})
     if area:
         planned.append("geospatial")
+    if env.architecture == "B":
+        # Single-agent baseline: no specialists; one analyst reasons over the trigger evidence only.
+        skipped += [{"agent": a, "reason": "single-agent architecture"} for a in planned]
+        planned = []
         rationale.append(f"geospatial: {len(neighbours)} neighbouring area(s) within 60 km")
     planned = [a for a in SPECIALIST_ORDER if a in planned]
     skipped = [s for s in skipped if s["agent"] not in planned]

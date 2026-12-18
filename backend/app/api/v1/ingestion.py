@@ -16,8 +16,8 @@ from app.core.errors import AppError, NotFound
 from app.core.ratelimit import rate_limit
 from app.db.base import utcnow
 from app.db.session import get_db
-from app.ingestion.connectors.cdc_nwss import CDCNWSSConnector
 from app.ingestion.connectors.base import FetchResult
+from app.ingestion.connectors.cdc_nwss import CDCNWSSConnector
 from app.ingestion.connectors.file_import import KIND_FIELDS, FileParseError, normalize_upload, parse_file, suggest_mapping
 from app.ingestion.pipelines.ingest import area_lookup, ingest_records, rollback_run, validate_batch
 from app.ingestion.validators.records import detect_pii_columns, quality_status
@@ -81,7 +81,7 @@ async def preview(file: UploadFile = File(...), source_id: str = Form(...), kind
     try:
         df = parse_file(content, file.filename or "upload.csv")
     except FileParseError as exc:
-        raise AppError("parse_error", str(exc))
+        raise AppError("parse_error", str(exc)) from exc
     pii = detect_pii_columns(list(df.columns))
     if pii:
         raise AppError("pii_detected", "The file appears to contain personal identifiers; only aggregated data may be imported.",
@@ -128,7 +128,7 @@ async def confirm(preview_id: str, file: UploadFile = File(...), ctx: Context = 
     try:
         records, pre_errors = _normalize(db, s, df, p["kind"], p["mapping"], p.get("default_pathogen"), p.get("is_synthetic", False))
     except FileParseError as exc:
-        raise AppError("parse_error", str(exc))
+        raise AppError("parse_error", str(exc)) from exc
     run = ingest_records(db, source=s, records=records, pre_errors=pre_errors, run=run, user_id=ctx.user.id)
     audit(db, action="ingestion.import", user=ctx.user, organization_id=ctx.organization_id, entity_type="ingestion_run", entity_id=run.id,
           details={"file": run.file_name, "accepted": run.records_accepted, "rejected": run.records_rejected})

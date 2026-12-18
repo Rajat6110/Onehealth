@@ -81,6 +81,8 @@ def build_graph(env: AgentEnv, finalize):
     def after_epidemiology(state):
         from app.models import SurveillanceSite
 
+        if env.architecture in ("B", "C"):
+            return "finalize"  # no verification or adaptive sampling in these baselines
         g_ctx = state.get("geographic_context", {})
         region = [g_ctx.get("area_id")] + [n["id"] for n in g_ctx.get("neighbours", [])]
         has_candidates = env.db.query(SurveillanceSite.id).filter(SurveillanceSite.organization_id == env.investigation.organization_id,
@@ -105,7 +107,7 @@ def build_graph(env: AgentEnv, finalize):
     g.add_conditional_edges("coordinator", next_specialist, routes)
     for name in SPECIALISTS:
         g.add_conditional_edges(name, next_specialist, routes)
-    g.add_conditional_edges("epidemiology", after_epidemiology, ["sampling", "verification"])
+    g.add_conditional_edges("epidemiology", after_epidemiology, ["sampling", "verification", "finalize"])
     g.add_edge("sampling", "verification")
     g.add_conditional_edges("verification", after_verification, ["follow_up", "finalize"])
     g.add_conditional_edges("follow_up", next_specialist, routes)

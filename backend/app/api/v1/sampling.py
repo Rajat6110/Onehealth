@@ -60,7 +60,21 @@ def optimize(body: OptimizeBody, ctx: Context = Depends(require("sampling:optimi
     known = {a for (a,) in db.query(GeographicArea.id).filter(GeographicArea.id.in_(body.region_area_ids))}
     if unknown := set(body.region_area_ids) - known:
         raise AppError("unknown_area", f"Unknown area(s): {', '.join(sorted(unknown))}")
-    plan = optimize_and_store(db, ctx.organization_id, OptimizationRequest(**body.model_dump()), created_by=ctx.user.id)
+    payload = body.model_dump()
+    if body.investigation_id:  # accept an investigation code (INV-…) or its id, scoped to this organisation
+        import uuid as _uuid
+
+        from app.models import Investigation
+
+        q = db.query(Investigation).filter(Investigation.organization_id == ctx.organization_id)
+        try:
+            inv = q.filter(Investigation.id == _uuid.UUID(body.investigation_id)).one_or_none()
+        except ValueError:
+            inv = q.filter(Investigation.code == body.investigation_id).one_or_none()
+        if inv is None:
+            raise NotFound("Investigation")
+        payload["investigation_id"] = str(inv.id)
+    plan = optimize_and_store(db, ctx.organization_id, OptimizationRequest(**payload), created_by=ctx.user.id)
     audit(db, action="sampling.optimize", user=ctx.user, organization_id=ctx.organization_id, entity_type="sampling_plan", entity_id=plan.id, details=body.model_dump())
     db.commit()
     return plan_dict(plan, db, detail=True)
@@ -109,7 +123,15 @@ def get_plan(plan_id: str, ctx: Context = Depends(require("sampling:read")), db:
 
 @router.post("/{plan_id}/decision")
 def decide(plan_id: str, body: DecisionBody, ctx: Context = Depends(require("sampling:approve")), db: Session = Depends(get_db)):
-    p = db.query(SamplingPlan).filter(SamplingPlan.organization_id == ctx.organization_id, SamplingPlan.code == plan_id).one_or_none()
+    q = db.query(SamplingPlan).filter(SamplingPlan.organization_id == ctx.organization_id)
+    p = q.filter(SamplingPlan.code == plan_id).one_or_none()
+    if p is None:
+        import uuid as _uuid
+
+        try:
+            p = q.filter(SamplingPlan.id == _uuid.UUID(plan_id)).one_or_none()
+        except ValueError:
+            p = None
     if p is None:
         raise NotFound("Sampling plan")
     if p.status != "PENDING_APPROVAL":

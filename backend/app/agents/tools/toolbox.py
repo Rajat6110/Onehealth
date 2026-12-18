@@ -20,8 +20,13 @@ from sqlalchemy.orm import Session
 from app.ml.anomaly_detection.detectors import DetectorConfig, score_series
 from app.ml.preprocessing.series import to_weekly
 from app.models import (
-    DataSource, EvidenceItem, GeographicArea, SignalDetection, SurveillanceObservation as Obs, SurveillanceSite,
+    DataSource,
+    EvidenceItem,
+    GeographicArea,
+    SignalDetection,
+    SurveillanceSite,
 )
+from app.models import SurveillanceObservation as Obs
 from app.services.detection import SUM_UNITS, haversine_km
 
 HIDDEN_METADATA = {"scenario", "seed", "week_index", "injected_artifact", "lineage_share_new", "claimed_district"}
@@ -29,7 +34,7 @@ HIDDEN_METADATA = {"scenario", "seed", "week_index", "injected_artifact", "linea
 
 def logged(fn):
     @wraps(fn)
-    def wrapper(self: "ToolBox", *args, **kwargs):
+    def wrapper(self: ToolBox, *args, **kwargs):
         t0 = time.perf_counter()
         status, summary = "ok", ""
         try:

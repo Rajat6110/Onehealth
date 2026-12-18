@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 from fastapi import APIRouter, Depends
 from sqlalchemy import case, func
@@ -7,9 +7,19 @@ from sqlalchemy.orm import Session
 from app.api.deps import Context, require
 from app.db.session import get_db
 from app.models import (
-    AgentRun, Alert, AuditLog, DataSource, IngestionRun, Investigation, QualityAssessment, Report, SamplingPlan, SignalDetection,
-    SurveillanceObservation as Obs, SurveillanceSite,
+    AgentRun,
+    Alert,
+    AuditLog,
+    DataSource,
+    IngestionRun,
+    Investigation,
+    QualityAssessment,
+    Report,
+    SamplingPlan,
+    SignalDetection,
+    SurveillanceSite,
 )
+from app.models import SurveillanceObservation as Obs
 
 router = APIRouter(prefix="/dashboard", tags=["dashboard"])
 
@@ -28,7 +38,7 @@ def summary(ctx: Context = Depends(require("observations:read")), pathogen_id: s
     if date_to:
         obs = obs.filter(Obs.observed_at <= date_to)
     latest = obs.with_entities(func.max(Obs.observed_at)).scalar()
-    ref = date_to or latest or datetime.now(timezone.utc)
+    ref = date_to or latest or datetime.now(UTC)
     reporting = obs.filter(Obs.observed_at >= ref - timedelta(days=14), Obs.site_id.isnot(None)).with_entities(func.count(func.distinct(Obs.site_id))).scalar()
     total_sites = db.query(func.count()).select_from(SurveillanceSite).filter(SurveillanceSite.organization_id == org, SurveillanceSite.is_candidate.is_(False)).scalar()
     sig = db.query(SignalDetection).filter(SignalDetection.organization_id == org)
@@ -77,7 +87,7 @@ def activity(ctx: Context = Depends(require("observations:read")), limit: int = 
               .join(Investigation, Investigation.id == AgentRun.investigation_id).filter(Investigation.organization_id == org)
               .group_by(AgentRun.run_group, AgentRun.investigation_id).order_by(func.max(AgentRun.finished_at).desc()).limit(limit).all())
     codes = dict(db.query(Investigation.id, Investigation.code).filter_by(organization_id=org))
-    for g, inv_id, at, n, failed in groups:
+    for _g, inv_id, at, n, failed in groups:
         items.append({"at": at, "kind": "agents", "status": "FAILED" if failed else "SUCCEEDED", "entity_id": codes.get(inv_id),
                       "title": f"{n} agent run(s) completed for {codes.get(inv_id)}" + (f", {failed} failed" if failed else "")})
     for rep in db.query(Report).filter_by(organization_id=org).order_by(Report.created_at.desc()).limit(limit):

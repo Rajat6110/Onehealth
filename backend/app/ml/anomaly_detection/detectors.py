@@ -219,7 +219,7 @@ def score_series(y: np.ndarray, cfg: DetectorConfig | None = None, start: int | 
         ok = ~np.isnan(feats).any(axis=1)
         train = ok & (np.arange(n) < max(start + 20, int(n * 0.6)))
         if train.sum() >= 20:
-            iso = IsolationForest(n_estimators=200, contamination=0.05, random_state=0).fit(feats[train])
+            iso = IsolationForest(n_estimators=100, contamination=0.05, random_state=0).fit(feats[train])
             sc = -iso.score_samples(feats[ok])
             ms["isolation_forest"][ok] = sc
             mf["isolation_forest"][ok] = (iso.predict(feats[ok]) == -1) & (np.nan_to_num(z[ok]) > 1.5)

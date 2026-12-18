@@ -14,7 +14,7 @@ from sqlalchemy import text  # noqa: E402
 from app.db.session import SessionLocal, engine  # noqa: E402
 
 REFERENCE_TABLES = {"pathogens", "pathogen_taxonomy", "geographic_areas", "animal_species", "roles", "permissions",
-                    "role_permissions", "signal_models", "model_registry", "alembic_version", "spatial_ref_sys"}
+                    "role_permissions", "signal_models", "alembic_version", "spatial_ref_sys"}
 DEMO_PASSWORD = "sentinel-demo-2026"
 
 
