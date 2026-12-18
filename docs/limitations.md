@@ -20,6 +20,6 @@
 
 1. Run the CDC connector against the live API and pin its schema in tests.
 2. Live connectors for WAHIS and NCBI where official APIs allow it.
-3. Refresh tokens, SSO, and a Redis-backed rate limiter.
+3. Refresh tokens, SSO, and per-user rate limits.
 4. Larger benchmark runs and validation on historical data with confirmed events.
 5. Hierarchical Bayesian models (PyMC) and spatial models as optional research modules.

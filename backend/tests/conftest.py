@@ -34,6 +34,19 @@ def _truncate():
             conn.execute(text("TRUNCATE " + ", ".join(f'"{t}"' for t in victims) + " CASCADE"))
 
 
+@pytest.fixture(autouse=True)
+def _reset_rate_limits():
+    """Each test starts with empty rate-limit windows, so a fast run never trips the login limit."""
+    from app.core import ratelimit
+
+    ratelimit._memory.clear()
+    r = ratelimit._client()
+    if r is not None:
+        for key in r.scan_iter("rl:*"):
+            r.delete(key)
+    yield
+
+
 @pytest.fixture()
 def db():
     _truncate()

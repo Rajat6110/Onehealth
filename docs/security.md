@@ -11,6 +11,7 @@
   patient-level identifier columns, and a preview step before anything is written.
 - **Privacy.** Clinical data is aggregate only, and small counts are suppressed (`MIN_GROUP_SIZE`).
 - **Audit.** State changes are written to `audit_logs`.
-- **Rate limiting.** Requests per minute per client (`RATE_LIMIT_PER_MINUTE`).
-- **Not done yet.** No refresh tokens or token revocation, no SSO, the rate limiter is in-process,
+- **Rate limiting.** Fixed one-minute windows per client, stored in Redis with an in-memory
+  fallback. Login and registration have their own stricter limits (`RATE_LIMIT_PER_MINUTE` for the rest).
+- **Not done yet.** No refresh tokens or token revocation, no SSO, the rate limiter keys on the client IP only,
   and no external penetration test has been done.
