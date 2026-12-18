@@ -7,14 +7,16 @@ test("demo investigation shows hypotheses and evidence, and a reviewer can recor
   await page.getByRole("link", { name: "INV-2026-0001" }).click();
   await expect(page).toHaveURL(/INV-2026-0001/);
   await expect(page.getByText(/hypothes/i).first()).toBeVisible();
+  await page.getByRole("tab", { name: "Review" }).click();
   await page.getByLabel("Reviewer note").fill("Evidence supports more sampling before any conclusion.");
   await page.getByRole("button", { name: "Request further sampling" }).click();
-  await expect(page.getByText(/sampling/i).first()).toBeVisible();
+  await expect(page.getByText(/Sampling requested/i).first()).toBeVisible();
 });
 
 test("viewer cannot see review actions", async ({ page }) => {
   await login(page, "viewer@sentinel.demo");
   await page.goto("/investigations/INV-2026-0002");
+  await page.getByRole("tab", { name: "Review" }).click();
   await expect(page.getByRole("button", { name: "Approve summary" })).toHaveCount(0);
 });
 

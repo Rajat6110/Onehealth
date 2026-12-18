@@ -25,5 +25,5 @@ test("observation details show provenance", async ({ page }) => {
   await page.goto("/surveillance");
   await page.locator('a[href^="/surveillance/"]').first().click();
   await expect(page).toHaveURL(/\/surveillance\/[0-9a-f-]+/);
-  await expect(page.getByText(/simulated/i).first()).toBeVisible();
+  await expect(page.getByRole("main").getByText("SIMULATED", { exact: true }).first()).toBeVisible();
 });
