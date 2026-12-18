@@ -74,3 +74,17 @@ def test_organization_isolation(client, admin_headers):
 def test_runtime_config_hides_secrets(client, admin_headers):
     cfg = client.get("/api/v1/admin/config", headers=admin_headers).json()
     assert "gemini_api_key" not in cfg and "gemini_key_configured" in cfg
+
+
+def test_production_rejects_development_secrets():
+    import pytest
+    from pydantic import ValidationError
+
+    from app.core.config import Settings
+
+    with pytest.raises(ValidationError):
+        Settings(environment="production", jwt_secret="dev-only-insecure-jwt-secret-change-me-in-env", demo_password="x" * 12)
+    with pytest.raises(ValidationError):
+        Settings(environment="production", jwt_secret="replace-with-a-long-random-secret-at-least-32-chars")
+    ok = Settings(environment="production", jwt_secret="a-real-private-secret-of-enough-length-123")
+    assert ok.environment == "production"

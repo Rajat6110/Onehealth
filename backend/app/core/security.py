@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import bcrypt
@@ -20,7 +20,7 @@ def verify_password(password: str, hashed: str) -> bool:
 
 def create_access_token(subject: str, organization_id: str, extra: dict[str, Any] | None = None) -> str:
     s = get_settings()
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     payload = {"sub": subject, "org": organization_id, "iat": now, "exp": now + timedelta(minutes=s.access_token_minutes)}
     payload.update(extra or {})
     return jwt.encode(payload, s.jwt_secret, algorithm=s.jwt_algorithm)

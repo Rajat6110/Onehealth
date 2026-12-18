@@ -1,7 +1,7 @@
 """Application settings, read from environment variables (see .env.example)."""
 from functools import lru_cache
 
-from pydantic import Field
+from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -41,6 +41,14 @@ class Settings(BaseSettings):
 
     seed_demo_data: bool = True
     demo_password: str | None = None
+
+    @model_validator(mode="after")
+    def _no_dev_secrets_in_production(self) -> "Settings":
+        # Demo accounts are already skipped in production unless DEMO_PASSWORD is set (see services/seed.py).
+        weak = self.jwt_secret.startswith(("dev-only-insecure", "replace-with-"))
+        if self.environment.lower() == "production" and weak:
+            raise ValueError("JWT_SECRET must be set to a private value when ENVIRONMENT=production")
+        return self
 
     @property
     def cors_origin_list(self) -> list[str]:

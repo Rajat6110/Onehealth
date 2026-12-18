@@ -31,7 +31,7 @@ def get_context(creds: HTTPAuthorizationCredentials | None = Depends(bearer), db
         user_id = uuid.UUID(payload["sub"])
         org_id = uuid.UUID(payload["org"])
     except Exception:
-        raise HTTPException(401, "Invalid or expired token", headers={"WWW-Authenticate": "Bearer"})
+        raise HTTPException(401, "Invalid or expired token", headers={"WWW-Authenticate": "Bearer"}) from None
     user = db.get(User, user_id)
     if not user or not user.is_active:
         raise HTTPException(401, "User inactive or missing")

@@ -1,0 +1,6 @@
+# Optional research dependencies. Not needed to run the platform or its tests.
+-r requirements.txt
+pymc>=5.16
+arviz>=0.19
+torch>=2.4
+torch-geometric>=2.6

@@ -5,7 +5,7 @@ import hashlib
 import json
 import logging
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from geoalchemy2.elements import WKTElement
 from sqlalchemy import select, update
@@ -16,8 +16,20 @@ from app.db.base import utcnow
 from app.ingestion.connectors.cdc_nwss import county_area_for
 from app.ingestion.validators.records import ValidationResult, quality_status, validate_records
 from app.models import (
-    Alert, AnimalHealthEvent, ClinicalAggregate, DatasetVersion, DataSource, EnvironmentalSample, GenomicObservation,
-    GeographicArea, IngestionError, IngestionRun, Pathogen, QualityAssessment, SurveillanceObservation, SurveillanceSite,
+    Alert,
+    AnimalHealthEvent,
+    ClinicalAggregate,
+    DatasetVersion,
+    DataSource,
+    EnvironmentalSample,
+    GenomicObservation,
+    GeographicArea,
+    IngestionError,
+    IngestionRun,
+    Pathogen,
+    QualityAssessment,
+    SurveillanceObservation,
+    SurveillanceSite,
     WastewaterSample,
 )
 from app.schemas.observation import CanonicalRecord, RecordError
@@ -211,7 +223,7 @@ def rollback_run(db: Session, run: IngestionRun, user_id: uuid.UUID | None = Non
     res = db.execute(update(SurveillanceObservation).where(SurveillanceObservation.ingestion_run_id == run.id,
                                                            SurveillanceObservation.is_retracted.is_(False)).values(is_retracted=True))
     run.status = "ROLLED_BACK"
-    run.params = {**(run.params or {}), "rolled_back_at": datetime.now(timezone.utc).isoformat(), "rolled_back_by": str(user_id) if user_id else None}
+    run.params = {**(run.params or {}), "rolled_back_at": datetime.now(UTC).isoformat(), "rolled_back_by": str(user_id) if user_id else None}
     db.flush()
     return res.rowcount or 0
 

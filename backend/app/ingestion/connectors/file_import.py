@@ -126,7 +126,7 @@ def normalize_upload(df: pd.DataFrame, kind: str, mapping: dict[str, str | None]
     records: list[CanonicalRecord] = []
     errors: list[RecordError] = []
     for i, row in enumerate(df.to_dict(orient="records"), start=1):
-        def g(field: str) -> Any:
+        def g(field: str, row: dict = row) -> Any:
             col = mapping.get(field)
             return clean(row.get(col)) if col else None
 

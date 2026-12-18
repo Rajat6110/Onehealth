@@ -4,7 +4,7 @@ from __future__ import annotations
 import statistics
 from collections import defaultdict
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 from app.schemas.observation import CanonicalRecord, RecordError
 
@@ -51,13 +51,13 @@ def detect_pii_columns(columns: list[str]) -> list[str]:
 def _aware(dt: datetime | None) -> datetime | None:
     if dt is None:
         return None
-    return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    return dt if dt.tzinfo else dt.replace(tzinfo=UTC)
 
 
 def validate_records(records: list[CanonicalRecord], *, existing_keys: set[str] | None = None, min_group_size: int = 5,
                      now: datetime | None = None, stale_after_days: int = 730, known_pathogens: set[str] | None = None,
                      known_areas: set[str] | None = None) -> ValidationResult:
-    now = now or datetime.now(timezone.utc)
+    now = now or datetime.now(UTC)
     existing_keys = existing_keys or set()
     res = ValidationResult()
     seen: dict[str, CanonicalRecord] = {}

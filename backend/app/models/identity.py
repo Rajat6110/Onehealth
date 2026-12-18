@@ -1,7 +1,7 @@
 """Users, organizations, roles and permissions."""
 import uuid
 
-from sqlalchemy import Boolean, ForeignKey, String, Table, Column, UniqueConstraint
+from sqlalchemy import Boolean, Column, ForeignKey, String, Table, UniqueConstraint
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 

@@ -1,7 +1,7 @@
 import io
 import json
 import os
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import httpx
 
@@ -55,9 +55,9 @@ def test_cdc_connector_paginates_and_normalizes():
 
 
 def test_missing_is_not_zero():
-    recs = [CanonicalRecord(observation_type="wastewater", source_record_id="a", observed_at=datetime(2026, 1, 1, tzinfo=timezone.utc),
+    recs = [CanonicalRecord(observation_type="wastewater", source_record_id="a", observed_at=datetime(2026, 1, 1, tzinfo=UTC),
                             value=None, unit="copies/L", data_origin="USER_UPLOAD"),
-            CanonicalRecord(observation_type="wastewater", source_record_id="b", observed_at=datetime(2026, 1, 8, tzinfo=timezone.utc),
+            CanonicalRecord(observation_type="wastewater", source_record_id="b", observed_at=datetime(2026, 1, 8, tzinfo=UTC),
                             value=0.0, unit="copies/L", data_origin="USER_UPLOAD")]
     res = validate_records(recs)
     assert res.accepted[0].value is None and "MISSING_VALUE" in res.accepted[0].quality_flags
@@ -65,7 +65,7 @@ def test_missing_is_not_zero():
 
 
 def test_validation_rejects_future_duplicates_and_ranges():
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     base = dict(observation_type="clinical", unit="cases", data_origin="USER_UPLOAD", pathogen_id="influenza-a")
     recs = [
         CanonicalRecord(source_record_id="1", observed_at=now - timedelta(days=7), value=10, **base),

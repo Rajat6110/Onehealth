@@ -5,16 +5,24 @@ import csv
 import io
 import json
 import uuid
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from app.core.errors import AppError, NotFound
 from app.models import (
-    DataSource, GeographicArea, IngestionRun, Investigation, QualityAssessment, Report, ResearchExperiment, SamplingPlan, SignalDetection,
-    SurveillanceObservation as Obs,
+    DataSource,
+    GeographicArea,
+    IngestionRun,
+    Investigation,
+    QualityAssessment,
+    Report,
+    ResearchExperiment,
+    SamplingPlan,
+    SignalDetection,
 )
+from app.models import SurveillanceObservation as Obs
 from app.services.detection import next_code
 
 REPORT_TYPES = ("surveillance_summary", "investigation", "signal", "sampling", "data_quality", "model_evaluation")
@@ -74,7 +82,7 @@ def build(db: Session, org_id: uuid.UUID, report_type: str, entity_id: str | Non
                              "statistical_results": p.diagnostics, "human_review": {"status": p.status}, "limitations": LIMITATIONS + ["Assay sensitivity and specificity are assumed defaults."]}}
     if report_type == "data_quality":
         days = int(params.get("days", 90))
-        since = datetime.now(timezone.utc) - timedelta(days=days)
+        since = datetime.now(UTC) - timedelta(days=days)
         runs = db.query(IngestionRun).filter(IngestionRun.organization_id == org_id, IngestionRun.created_at >= since, IngestionRun.status != "PREVIEW").all()
         qa = {q.ingestion_run_id: q for q in db.query(QualityAssessment).filter(QualityAssessment.ingestion_run_id.in_([r.id for r in runs]))}
         srcs = dict(db.query(DataSource.id, DataSource.name).filter_by(organization_id=org_id))
@@ -82,7 +90,7 @@ def build(db: Session, org_id: uuid.UUID, report_type: str, entity_id: str | Non
                  "rejected": r.records_rejected, "quality": qa[r.id].quality_status if r.id in qa else None, "checks": qa[r.id].counts if r.id in qa else {}} for r in runs]
         return {"title": f"Data-quality report (last {days} days)", "entity_id": None, "contains_ai_text": False, "is_synthetic": False,
                 "sections": {"executive_summary": {"text": f"{len(runs)} ingestion runs; {sum(1 for r in rows if r['quality'] not in ('PASSED', None))} need review."},
-                             "reporting_period": {"start": since, "end": datetime.now(timezone.utc)}, "runs": rows, "limitations": LIMITATIONS}}
+                             "reporting_period": {"start": since, "end": datetime.now(UTC)}, "runs": rows, "limitations": LIMITATIONS}}
     if report_type == "model_evaluation":
         exp = db.query(ResearchExperiment).filter(ResearchExperiment.organization_id == org_id, ResearchExperiment.code == entity_id).one_or_none()
         if exp is None:
@@ -94,7 +102,7 @@ def build(db: Session, org_id: uuid.UUID, report_type: str, entity_id: str | Non
     # surveillance_summary
     days = int(params.get("days", 28))
     q = db.query(Obs).filter(Obs.organization_id == org_id, Obs.is_retracted.is_(False))
-    latest = q.with_entities(func.max(Obs.observed_at)).scalar() or datetime.now(timezone.utc)
+    latest = q.with_entities(func.max(Obs.observed_at)).scalar() or datetime.now(UTC)
     since = latest - timedelta(days=days)
     area = params.get("geography_id")
     if area:

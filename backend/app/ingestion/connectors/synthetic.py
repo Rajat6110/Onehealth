@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
 import numpy as np
@@ -87,7 +87,7 @@ def default_demo_events(weeks: int) -> list[ScenarioEvent]:
 
 def _week_end(start: date, k: int) -> datetime:
     d = start + timedelta(weeks=int(k))
-    return datetime(d.year, d.month, d.day, tzinfo=timezone.utc)
+    return datetime(d.year, d.month, d.day, tzinfo=UTC)
 
 
 def _district(did: str):
