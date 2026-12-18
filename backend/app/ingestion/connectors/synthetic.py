@@ -197,7 +197,8 @@ def generate(config: ScenarioConfig | None = None) -> ScenarioOutput:
                 if s == "clinical":
                     lam = cfg.baseline_incidence * pop / 100_000 * mult
                     cases = int(rng.poisson(lam * noise))
-                    tests = int(max(cases * 6, rng.poisson(lam * 8)))
+                    # Testing volume follows the seasonal baseline, not the event, so positivity carries signal.
+                    tests = int(max(cases, rng.poisson(cfg.baseline_incidence * pop / 100_000 * season[k] * 8)))
                     value, unit = float(cases), "cases"
                     detail = {"case_count": cases, "test_count": tests, "facility_type": "sentinel_hospital"}
                 elif s == "wastewater":
