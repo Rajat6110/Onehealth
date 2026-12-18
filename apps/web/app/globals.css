@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #f5f7f8;
+  --color-surface: #ffffff;
+  --color-ink: #17252d;
+  --color-muted: #667781;
+  --color-accent: #176b68;
+  --color-accent-soft: #e3f0ef;
+  --color-secondary: #3575a3;
+  --color-secondary-soft: #e6eff6;
+  --color-warning: #d99b37;
+  --color-warning-soft: #fbf1e1;
+  --color-critical: #c95353;
+  --color-critical-soft: #f8e6e6;
+  --color-line: #e3e9ec;
+  --color-night: #101a21;
+  --color-synthetic: #7a5ea8;
+  --color-synthetic-soft: #efeaf6;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html, body { background: var(--color-canvas); color: var(--color-ink); }
+body { font-family: var(--font-sans); font-feature-settings: "tnum" 1, "cv11" 1; -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--color-secondary); outline-offset: 2px; border-radius: 4px; }
+.num { font-variant-numeric: tabular-nums; }
+.maplibregl-popup-content { border-radius: 8px !important; box-shadow: 0 6px 24px rgb(16 26 33 / 0.12) !important; font-family: var(--font-sans); }

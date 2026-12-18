@@ -1,0 +1,10 @@
+**/node_modules
+**/.next
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+.git
+.env
+apps/web/test-results
+apps/web/playwright-report
+research/experiments/runs
