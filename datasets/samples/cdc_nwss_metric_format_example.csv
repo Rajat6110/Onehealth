@@ -1,0 +1,121 @@
+wwtp_jurisdiction,wwtp_id,reporting_jurisdiction,sample_location,sample_location_specify,key_plot_id,county_names,county_fips,population_served,date_start,date_end,ptc_15d,detect_prop_15d,percentile,sampling_prior,first_sample_date
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2025-08-23,2025-09-06,40.9,100,19.3,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2025-08-30,2025-09-13,-25.2,100,22.0,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2025-09-06,2025-09-20,-17.1,100,20.6,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2025-09-13,2025-09-27,33.9,100,35.7,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2025-09-20,2025-10-04,19.9,100,38.2,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2025-09-27,2025-10-11,14.8,100,37.4,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2025-10-04,2025-10-18,68.4,100,28.0,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2025-10-11,2025-10-25,39.9,100,44.0,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2025-10-18,2025-11-01,-139.5,100,33.7,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2025-10-25,2025-11-08,-37.5,100,41.3,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2025-11-01,2025-11-15,-3.7,100,51.0,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2025-11-08,2025-11-22,-51.4,100,54.7,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2025-11-15,2025-11-29,31.5,100,55.6,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2025-11-22,2025-12-06,137.4,100,51.6,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2025-11-29,2025-12-13,95.8,100,60.5,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2025-12-06,2025-12-20,-59.2,100,54.7,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2025-12-13,2025-12-27,-8.5,100,57.2,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2025-12-20,2026-01-03,19.9,100,63.6,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2025-12-27,2026-01-10,-76.6,100,57.3,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2026-01-03,2026-01-17,97.7,100,56.7,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2026-01-10,2026-01-24,19.6,100,54.4,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2026-01-17,2026-01-31,-119.2,100,60.9,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2026-01-24,2026-02-07,104.5,100,57.4,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2026-01-31,2026-02-14,-25.7,100,43.5,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2026-02-07,2026-02-21,-65.4,100,53.1,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2026-02-14,2026-02-28,-5.0,100,54.6,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2026-02-21,2026-03-07,66.2,100,40.4,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2026-02-28,2026-03-14,75.7,100,50.6,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2026-03-07,2026-03-21,29.0,100,52.5,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2026-03-14,2026-03-28,-103.9,100,41.7,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2026-03-21,2026-04-04,-48.9,100,41.7,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2026-03-28,2026-04-11,-101.2,100,32.3,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2026-04-04,2026-04-18,-42.5,100,26.2,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2026-04-11,2026-04-25,-162.5,100,36.8,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2026-04-18,2026-05-02,19.1,100,57.4,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2026-04-25,2026-05-09,46.3,100,72.0,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2026-05-02,2026-05-16,-201.5,100,49.4,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2026-05-09,2026-05-23,-58.9,100,60.6,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2026-05-16,2026-05-30,78.2,100,49.6,no,2022-01-01
+CA,9001,California,Treatment plant,,CA_9001_Treatment plant_raw wastewater,Example,06037,250000,2026-05-23,2026-06-06,12.6,100,61.0,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2025-08-23,2025-09-06,34.7,100,22.3,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2025-08-30,2025-09-13,49.5,100,32.9,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2025-09-06,2025-09-20,43.8,100,29.2,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2025-09-13,2025-09-27,102.5,100,19.6,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2025-09-20,2025-10-04,42.4,100,37.7,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2025-09-27,2025-10-11,-50.7,100,23.2,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2025-10-04,2025-10-18,-144.9,100,43.1,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2025-10-11,2025-10-25,81.6,100,39.9,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2025-10-18,2025-11-01,128.8,100,36.0,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2025-10-25,2025-11-08,-12.0,100,49.9,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2025-11-01,2025-11-15,26.0,100,,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2025-11-08,2025-11-22,52.0,100,,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2025-11-15,2025-11-29,91.7,100,54.4,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2025-11-22,2025-12-06,-33.2,100,51.6,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2025-11-29,2025-12-13,2.1,100,63.4,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2025-12-06,2025-12-20,75.7,100,53.1,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2025-12-13,2025-12-27,-35.6,100,68.1,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2025-12-20,2026-01-03,-10.8,100,51.5,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2025-12-27,2026-01-10,-23.8,100,59.1,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2026-01-03,2026-01-17,-82.2,100,68.2,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2026-01-10,2026-01-24,-101.5,100,66.8,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2026-01-17,2026-01-31,50.5,100,53.7,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2026-01-24,2026-02-07,68.7,100,63.9,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2026-01-31,2026-02-14,11.4,100,57.6,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2026-02-07,2026-02-21,46.0,100,54.6,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2026-02-14,2026-02-28,22.2,100,50.5,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2026-02-21,2026-03-07,0.1,100,52.6,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2026-02-28,2026-03-14,45.3,100,51.2,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2026-03-07,2026-03-21,26.0,100,55.9,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2026-03-14,2026-03-28,-29.8,100,38.4,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2026-03-21,2026-04-04,73.9,100,37.9,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2026-03-28,2026-04-11,30.9,100,33.0,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2026-04-04,2026-04-18,-205.2,100,43.0,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2026-04-11,2026-04-25,19.5,100,22.3,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2026-04-18,2026-05-02,19.1,100,28.5,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2026-04-25,2026-05-09,52.4,100,20.8,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2026-05-02,2026-05-16,-41.8,100,22.5,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2026-05-09,2026-05-23,28.4,100,33.0,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2026-05-16,2026-05-30,-8.0,100,13.0,no,2022-01-01
+CA,9002,California,Treatment plant,,CA_9002_Treatment plant_raw wastewater,Example,06059,180000,2026-05-23,2026-06-06,-5.0,100,13.1,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2025-08-23,2025-09-06,-39.0,100,4.4,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2025-08-30,2025-09-13,-93.5,100,29.4,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2025-09-06,2025-09-20,76.3,100,25.7,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2025-09-13,2025-09-27,119.3,100,34.2,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2025-09-20,2025-10-04,-28.3,100,21.8,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2025-09-27,2025-10-11,49.9,100,33.0,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2025-10-04,2025-10-18,-214.6,100,44.6,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2025-10-11,2025-10-25,-115.8,100,47.5,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2025-10-18,2025-11-01,-119.4,100,48.0,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2025-10-25,2025-11-08,95.6,100,47.7,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2025-11-01,2025-11-15,15.3,100,48.3,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2025-11-08,2025-11-22,11.3,100,56.4,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2025-11-15,2025-11-29,122.7,100,53.2,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2025-11-22,2025-12-06,-23.5,100,61.9,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2025-11-29,2025-12-13,-91.7,100,73.6,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2025-12-06,2025-12-20,-21.3,100,63.9,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2025-12-13,2025-12-27,56.4,100,60.1,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2025-12-20,2026-01-03,51.1,100,61.2,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2025-12-27,2026-01-10,-120.8,100,50.8,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2026-01-03,2026-01-17,-77.1,100,63.5,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2026-01-10,2026-01-24,-117.6,100,53.1,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2026-01-17,2026-01-31,59.7,100,66.0,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2026-01-24,2026-02-07,-75.0,100,66.0,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2026-01-31,2026-02-14,-91.2,100,55.6,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2026-02-07,2026-02-21,127.2,100,58.3,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2026-02-14,2026-02-28,124.8,100,46.2,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2026-02-21,2026-03-07,-14.2,100,55.1,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2026-02-28,2026-03-14,112.5,100,34.8,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2026-03-07,2026-03-21,-48.2,100,43.3,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2026-03-14,2026-03-28,32.8,100,43.4,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2026-03-21,2026-04-04,-81.6,100,47.0,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2026-03-28,2026-04-11,119.0,100,41.8,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2026-04-04,2026-04-18,-14.4,100,40.7,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2026-04-11,2026-04-25,81.5,100,24.6,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2026-04-18,2026-05-02,9.9,100,26.8,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2026-04-25,2026-05-09,-21.1,100,31.9,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2026-05-02,2026-05-16,-31.0,100,7.0,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2026-05-09,2026-05-23,65.5,100,7.3,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2026-05-16,2026-05-30,-48.9,100,18.2,no,2022-01-01
+NY,9003,New York,Treatment plant,,NY_9003_Treatment plant_raw wastewater,Example,36061,400000,2026-05-23,2026-06-06,66.6,100,14.4,no,2022-01-01

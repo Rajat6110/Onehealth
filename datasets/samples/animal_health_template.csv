@@ -1,0 +1,2 @@
+report_id,disease,species,country,region,latitude,longitude,event_start_date,report_date,outbreak_status,cases,deaths,source_url
+EX-A1,Highly pathogenic avian influenza,Poultry,Example,SYN-D04,21.07,79.36,2026-01-05,2026-01-09,ongoing,120,35,

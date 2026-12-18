@@ -1,0 +1,2 @@
+country,year,organism,antimicrobial,indicator,value,unit,source_url
+Example,2024,Escherichia coli,Third-generation cephalosporins,percent_resistant_bloodstream,42.1,percent_resistant,

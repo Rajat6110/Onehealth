@@ -1,0 +1,2 @@
+record_id,date,pathogen,geography,site_code,site_name,latitude,longitude,value,unit,matrix,method,source_url
+EX-E1,2026-01-03,Vibrio cholerae,SYN-D05,EX-ENV-1,Example river station (synthetic),20.80,79.06,850,copies/L,surface_water,RT-qPCR,

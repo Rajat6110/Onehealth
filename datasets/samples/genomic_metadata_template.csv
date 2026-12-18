@@ -1,0 +1,2 @@
+assembly_accession,biosample,organism,collection_date,country,lat_lon,geography,isolation_source,amr_genotypes,snp_cluster,lineage,source_url
+EXAMPLE_000001.1,EXSAMN0001,Salmonella enterica,2026-01-04,Example,21.30 79.20,SYN-D02,stool (aggregated),blaCTX-M-15;qnrS1,EX-PDS000001.1,ST11,

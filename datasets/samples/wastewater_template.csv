@@ -1,0 +1,2 @@
+record_id,date,pathogen,geography,site_code,site_name,latitude,longitude,concentration,unit,sample_type,normalization_method,population_served,source_url
+EX-W1,2026-01-03,SARS-CoV-2,SYN-D02,EX-WWTP-1,Example plant (synthetic),21.35,79.18,182000,copies/L,raw_influent_24h_composite,none,390000,

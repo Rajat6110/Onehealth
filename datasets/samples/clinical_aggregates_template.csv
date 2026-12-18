@@ -1,0 +1,3 @@
+record_id,date,pathogen,geography,site_code,site_name,case_count,test_count,unit,population,source_url
+EX-1,2026-01-03,Influenza A,SYN-D01,EX-HOSP-1,Example hospital (synthetic),24,180,cases,410000,
+EX-2,2026-01-10,Influenza A,SYN-D01,EX-HOSP-1,Example hospital (synthetic),31,205,cases,410000,
