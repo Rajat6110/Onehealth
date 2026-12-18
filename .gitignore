@@ -1,0 +1,23 @@
+# env / secrets
+.env
+.env.*
+!.env.example
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+# node
+node_modules/
+.next/
+out/
+apps/web/test-results/
+apps/web/playwright-report/
+# research outputs
+research/experiments/runs/
+# misc
+.DS_Store
+*.log
