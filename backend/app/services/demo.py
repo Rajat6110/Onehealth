@@ -18,4 +18,8 @@ def load_demo(db: Session, org: Organization, run_agents: bool = True) -> dict:
         summary["synthetic"] = {k: v for k, v in load_synthetic(db, org.id).items() if k != "ground_truth"}
     else:
         summary["synthetic"] = "already loaded"
+    from app.services.detection import run_detection
+
+    det = run_detection(db, org.id)
+    summary["detection"] = {k: str(v) for k, v in det.items()}
     return summary
