@@ -17,12 +17,12 @@
   --color-night: #101a21;
   --color-synthetic: #7a5ea8;
   --color-synthetic-soft: #efeaf6;
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Public Sans Variable", "Public Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 html, body { background: var(--color-canvas); color: var(--color-ink); }
-body { font-family: var(--font-sans); font-feature-settings: "tnum" 1, "cv11" 1; -webkit-font-smoothing: antialiased; }
+body { font-family: var(--font-sans); font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; }
 :focus-visible { outline: 2px solid var(--color-secondary); outline-offset: 2px; border-radius: 4px; }
 .num { font-variant-numeric: tabular-nums; }
 .maplibregl-popup-content { border-radius: 8px !important; box-shadow: 0 6px 24px rgb(16 26 33 / 0.12) !important; font-family: var(--font-sans); }
@@ -32,3 +32,41 @@ body { font-family: var(--font-sans); font-feature-settings: "tnum" 1, "cv11" 1;
 @keyframes weave-draw { to { stroke-dashoffset: 0; } }
 @keyframes weave-fade { to { opacity: 0.8; } }
 @media (prefers-reduced-motion: reduce) { .weave-draw, .weave-fade { animation: none; stroke-dashoffset: 0; opacity: 0.8; } }
+
+/* ---------- Motion tokens ---------- */
+:root { --ease-out: cubic-bezier(0.22, 1, 0.36, 1); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); }
+
+/* ---------- Entry intro ---------- */
+.ohs-intro { position: fixed; inset: 0; z-index: 100; display: none; background: var(--color-canvas); cursor: pointer; }
+html[data-intro="play"] .ohs-intro { display: block; }
+html[data-intro="play"] body { overflow: hidden; }
+.ohs-intro[data-phase="exit"] { animation: intro-exit 0.52s var(--ease-in-out) forwards; }
+.ohs-intro-grid { opacity: 0; animation: intro-fade 0.6s var(--ease-out) forwards; }
+.ohs-intro-stream { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; animation: intro-draw 0.95s var(--ease-out) forwards; }
+.ohs-intro-label { font: 500 13px var(--font-sans); opacity: 0; animation: intro-label 0.5s var(--ease-out) forwards; }
+.ohs-intro-ring { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; animation: intro-draw 0.6s var(--ease-out) forwards; }
+.ohs-intro-pulse { transform-origin: 600px 300px; opacity: 0; animation: intro-pulse 0.9s 0.72s var(--ease-out) forwards; }
+.ohs-intro-word { position: absolute; left: 50%; top: calc(50% + 92px); transform: translateX(-50%); text-align: center; white-space: nowrap;
+  opacity: 0; animation: intro-word 0.6s 1s var(--ease-out) forwards; }
+@keyframes intro-draw { from { opacity: 1; stroke-dashoffset: 1; } to { opacity: 1; stroke-dashoffset: 0; } }
+@keyframes intro-fade { to { opacity: 1; } }
+@keyframes intro-label { from { opacity: 0; transform: translateX(-6px); } to { opacity: 0.9; transform: none; } }
+@keyframes intro-pulse { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(9); } }
+@keyframes intro-word { from { opacity: 0; letter-spacing: 0.08em; filter: blur(3px); } to { opacity: 1; letter-spacing: normal; filter: none; } }
+@keyframes intro-exit { from { clip-path: circle(150% at 50% 50%); } to { clip-path: circle(0% at 50% 50%); } }
+
+/* ---------- App motion ---------- */
+@keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.skeleton { background: linear-gradient(90deg, #e9eef1 0%, #f6f8f9 40%, #e9eef1 80%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+.pressable { transition: transform 0.12s var(--ease-out), background-color 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s; }
+.pressable:active:not(:disabled) { transform: scale(0.97); }
+.row-link { transition: background-color 0.15s; }
+.reveal { animation: page-in 0.7s var(--ease-out) both; animation-delay: var(--d, 0ms); }
+html[data-intro="play"] .reveal, html[data-intro="play"] .weave-draw, html[data-intro="play"] .weave-fade { animation-play-state: paused; }
+.map-enter { animation: page-in 0.5s var(--ease-out) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .ohs-intro { display: none !important; }
+}

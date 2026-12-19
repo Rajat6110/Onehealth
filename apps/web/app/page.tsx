@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { Logo } from "@/components/layout/logo";
 import { SignalWeave } from "./landing-weave";
@@ -26,14 +27,13 @@ export default function Landing() {
 
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-6 pb-16 pt-8 lg:grid-cols-[1.05fr_1fr]">
         <div>
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-accent">One Health surveillance intelligence</p>
-          <h1 className="text-4xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-5xl">Connecting the signals before they become the story.</h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted">
+          <h1 className="reveal text-4xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-5xl">Connecting the signals before they become the story.</h1>
+          <p className="reveal mt-5 max-w-xl text-base leading-relaxed text-muted" style={{ "--d": "120ms" } as CSSProperties}>
             A hospital laboratory sees more unusual infections. A wastewater plant measures rising pathogen concentrations. A veterinary network reports an animal-health event nearby.
             Each observation is incomplete on its own. OneHealth Sentinel connects them, weighs their reliability, lays out competing explanations, and shows where more evidence would help most.
           </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/login?demo=1" className="rounded-md bg-accent px-4 py-2.5 text-sm font-medium text-white hover:bg-[#12524f]">Explore the synthetic demo</Link>
+          <div className="reveal mt-7 flex flex-wrap gap-3" style={{ "--d": "220ms" } as CSSProperties}>
+            <Link href="/login?demo=1" className="pressable rounded-md bg-accent px-4 py-2.5 text-sm font-medium text-white hover:bg-[#12524f]">Explore the synthetic demo</Link>
             <a href="#how" className="rounded-md border border-line bg-surface px-4 py-2.5 text-sm font-medium hover:bg-canvas">See the investigation workflow</a>
           </div>
           <p className="mt-4 text-xs text-muted">The demo workspace uses clearly labelled simulated data in a fictional region.</p>

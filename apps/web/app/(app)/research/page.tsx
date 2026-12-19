@@ -8,6 +8,7 @@ import { useToast } from "@/components/ui/toast";
 import { api, type Paged } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { fmtDate, titleCase } from "@/lib/format";
+import { useChartAnimation } from "@/lib/motion";
 
 type Exp = { id: string; code: string; name: string; experiment_type: string; config_hash: string; benchmark_version: string; status: string; created_at: string;
   finished_at: string | null; error_message: string | null; n_results: number; config?: Record<string, unknown>;
@@ -32,6 +33,7 @@ const QUESTIONS = [
 
 export default function ResearchPage() {
   const { can } = useAuth();
+  const anim = useChartAnimation();
   const toast = useToast();
   const qc = useQueryClient();
   const [type, setType] = useState("detection");
@@ -112,7 +114,7 @@ export default function ResearchPage() {
                     <BarChart data={rows.map((r) => ({ model: r.model.replace("architecture_", ""), ...Object.fromEntries(chartMetrics.map((m) => [m, typeof r.metrics[m] === "number" ? r.metrics[m] : 0])) }))} margin={{ left: 0, right: 10 }}>
                       <CartesianGrid stroke="#E3E9EC" vertical={false} /><XAxis dataKey="model" tick={{ fontSize: 10, fill: "#667781" }} interval={0} angle={-15} textAnchor="end" height={50} />
                       <YAxis tick={{ fontSize: 11, fill: "#667781" }} /><Tooltip contentStyle={{ fontSize: 12 }} /><Legend wrapperStyle={{ fontSize: 11 }} />
-                      {chartMetrics.map((m, i) => <Bar key={m} dataKey={m} fill={["#176B68", "#3575A3", "#D99B37"][i]} isAnimationActive={false} />)}
+                      {chartMetrics.map((m, i) => <Bar key={m} dataKey={m} fill={["#176B68", "#3575A3", "#D99B37"][i]} {...anim} />)}
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -143,7 +145,7 @@ export default function ResearchPage() {
                           <ResponsiveContainer width="100%" height="100%">
                             <LineChart data={cm.extra.reliability_diagram}><CartesianGrid stroke="#E3E9EC" /><XAxis dataKey="confidence" type="number" domain={[0, 1]} tick={{ fontSize: 10 }} />
                               <YAxis domain={[0, 1]} tick={{ fontSize: 10 }} /><Tooltip contentStyle={{ fontSize: 12 }} />
-                              <Line dataKey="accuracy" stroke="#176B68" dot isAnimationActive={false} /><Line data={[{ confidence: 0, accuracy: 0 }, { confidence: 1, accuracy: 1 }]} dataKey="accuracy" stroke="#9AABB4" strokeDasharray="4 4" dot={false} isAnimationActive={false} />
+                              <Line dataKey="accuracy" stroke="#176B68" dot {...anim} /><Line data={[{ confidence: 0, accuracy: 0 }, { confidence: 1, accuracy: 1 }]} dataKey="accuracy" stroke="#9AABB4" strokeDasharray="4 4" dot={false} {...anim} />
                             </LineChart>
                           </ResponsiveContainer>
                         </div>

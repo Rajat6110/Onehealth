@@ -41,7 +41,7 @@ function LoginForm() {
         <Link href="/" className="mb-10 flex items-center gap-2"><Logo className="h-7 w-7" /><span className="font-semibold">OneHealth Sentinel</span></Link>
         <h1 className="text-2xl font-semibold tracking-tight">Sign in</h1>
         <p className="mt-1 text-sm text-muted">Access your organisation&apos;s surveillance workspace.</p>
-        <form onSubmit={submit} className="mt-6 max-w-sm space-y-4">
+        <form onSubmit={submit} className="reveal mt-6 max-w-sm space-y-4">
           <Field label="Email"><input className={inputCls} type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
           <Field label="Password"><input className={inputCls} type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
           {!!error && <ErrorState error={error} />}

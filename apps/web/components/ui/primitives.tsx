@@ -2,6 +2,7 @@
 import clsx from "clsx";
 import { AlertTriangle, FlaskConical, Inbox, Loader2, RefreshCw } from "lucide-react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { useCountUp } from "@/lib/motion";
 
 export const cx = clsx;
 
@@ -13,7 +14,7 @@ export function Button({ variant = "secondary", size = "md", loading, className,
       {...rest}
       disabled={rest.disabled || loading}
       className={cx(
-        "inline-flex items-center justify-center gap-1.5 rounded-md font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50",
+        "pressable inline-flex items-center justify-center gap-1.5 rounded-md font-medium disabled:cursor-not-allowed disabled:opacity-50",
         size === "sm" ? "h-8 px-2.5 text-xs" : "h-9 px-3.5 text-sm",
         variant === "primary" && "bg-accent text-white hover:bg-[#12524f]",
         variant === "secondary" && "border border-line bg-surface text-ink hover:bg-canvas",
@@ -99,7 +100,7 @@ export function QualityBadge({ level }: { level: string | null | undefined }) {
 }
 
 export function Skeleton({ className }: { className?: string }) {
-  return <div className={cx("animate-pulse rounded bg-line/70", className)} aria-hidden />;
+  return <div className={cx("skeleton rounded", className)} aria-hidden />;
 }
 
 export function LoadingRows({ rows = 5 }: { rows?: number }) {
@@ -135,7 +136,7 @@ export function PageHeader({ title, description, actions, eyebrow }: { title: st
   return (
     <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
       <div>
-        {eyebrow && <p className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-accent">{eyebrow}</p>}
+        {eyebrow && <p className="mb-1 text-xs font-medium text-accent">{eyebrow}</p>}
         <h1 className="text-xl font-semibold tracking-tight text-ink">{title}</h1>
         {description && <p className="mt-1 max-w-3xl text-sm text-muted">{description}</p>}
       </div>
@@ -187,11 +188,16 @@ export function Pagination({ page, pageSize, total, onPage }: { page: number; pa
   );
 }
 
+function CountUp({ value }: { value: number }) {
+  const v = useCountUp(value);
+  return <>{Number.isInteger(value) ? Math.round(v).toLocaleString() : v.toFixed(1)}</>;
+}
+
 export function Stat({ label, value, sub, tone }: { label: string; value: ReactNode; sub?: ReactNode; tone?: "warning" | "critical" }) {
   return (
-    <div className="rounded-lg border border-line bg-surface px-4 py-3">
-      <p className="text-[11px] font-medium uppercase tracking-wide text-muted">{label}</p>
-      <p className={cx("num mt-1 text-2xl font-semibold", tone === "critical" ? "text-critical" : tone === "warning" ? "text-[#8a5a12]" : "text-ink")}>{value}</p>
+    <div className="rounded-lg border border-line bg-surface px-4 py-3 transition-shadow hover:shadow-[0_2px_10px_rgb(23_37_45/0.06)]">
+      <p className="text-xs font-medium text-muted">{label}</p>
+      <p className={cx("num mt-1 text-2xl font-semibold", tone === "critical" ? "text-critical" : tone === "warning" ? "text-[#8a5a12]" : "text-ink")}>{typeof value === "number" ? <CountUp value={value} /> : value}</p>
       {sub && <p className="mt-0.5 text-xs text-muted">{sub}</p>}
     </div>
   );

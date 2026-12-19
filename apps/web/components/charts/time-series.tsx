@@ -1,6 +1,7 @@
 "use client";
 import { Area, CartesianGrid, ComposedChart, Line, ReferenceArea, ResponsiveContainer, Scatter, Tooltip, XAxis, YAxis } from "recharts";
 import { fmtNum } from "@/lib/format";
+import { useChartAnimation } from "@/lib/motion";
 
 export type SeriesPoint = { week: string; value: number | null; expected?: number | null; lower?: number | null; upper?: number | null; flagged?: boolean };
 export type ForecastPoint = { week: string; mean: number; lower: number; upper: number };
@@ -8,6 +9,7 @@ export type ForecastPoint = { week: string; mean: number; lower: number; upper: 
 export function TimeSeriesChart({ data, forecast = [], unit, highlight, height = 280, description }: {
   data: SeriesPoint[]; forecast?: ForecastPoint[]; unit?: string | null; highlight?: [string, string]; height?: number; description: string;
 }) {
+  const anim = useChartAnimation();
   const rows = [
     ...data.map((d) => ({ ...d, band: d.lower != null && d.upper != null ? [d.lower, d.upper] : null, flaggedValue: d.flagged ? d.value : null })),
     ...forecast.map((f) => ({ week: f.week, forecast: f.mean, fband: [f.lower, f.upper] })),
@@ -23,12 +25,12 @@ export function TimeSeriesChart({ data, forecast = [], unit, highlight, height =
             <Tooltip contentStyle={{ fontSize: 12, borderRadius: 6, borderColor: "#E3E9EC" }}
               formatter={(v: unknown, name: string) => [Array.isArray(v) ? `${fmtNum(v[0] as number)} – ${fmtNum(v[1] as number)}` : fmtNum(v as number), name]} />
             {highlight && <ReferenceArea x1={highlight[0]} x2={highlight[1]} fill="#D99B37" fillOpacity={0.12} />}
-            <Area dataKey="band" name="Expected range (±2 robust SD)" stroke="none" fill="#176B68" fillOpacity={0.1} isAnimationActive={false} />
-            <Line dataKey="expected" name="Seasonal expectation" stroke="#176B68" strokeDasharray="4 3" dot={false} strokeWidth={1.5} isAnimationActive={false} />
-            <Line dataKey="value" name={`Observed${unit ? ` (${unit})` : ""}`} stroke="#17252D" dot={false} strokeWidth={1.8} connectNulls={false} isAnimationActive={false} />
+            <Area dataKey="band" name="Expected range (±2 robust SD)" stroke="none" fill="#176B68" fillOpacity={0.1} {...anim} />
+            <Line dataKey="expected" name="Seasonal expectation" stroke="#176B68" strokeDasharray="4 3" dot={false} strokeWidth={1.5} {...anim} />
+            <Line dataKey="value" name={`Observed${unit ? ` (${unit})` : ""}`} stroke="#17252D" dot={false} strokeWidth={1.8} connectNulls={false} {...anim} />
             <Scatter dataKey="flaggedValue" name="Anomalous week" fill="#C95353" />
-            <Area dataKey="fband" name="Forecast 80% interval" stroke="none" fill="#3575A3" fillOpacity={0.12} isAnimationActive={false} />
-            <Line dataKey="forecast" name="Forecast" stroke="#3575A3" strokeDasharray="2 3" dot={false} isAnimationActive={false} />
+            <Area dataKey="fband" name="Forecast 80% interval" stroke="none" fill="#3575A3" fillOpacity={0.12} {...anim} />
+            <Line dataKey="forecast" name="Forecast" stroke="#3575A3" strokeDasharray="2 3" dot={false} {...anim} />
           </ComposedChart>
         </ResponsiveContainer>
       </div>

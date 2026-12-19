@@ -98,8 +98,9 @@ export default function InvestigationDetail() {
       {d.is_synthetic && <p className="mb-4 rounded-md border border-synthetic/25 bg-synthetic-soft px-3 py-2 text-xs text-synthetic">All evidence in this investigation comes from simulated data in a fictional region.</p>}
       <div className="mb-4 flex flex-wrap gap-1 border-b border-line" role="tablist">
         {SECTIONS.map((x) => (
-          <button key={x} role="tab" aria-selected={section === x} onClick={() => setSection(x)} className={cx("-mb-px border-b-2 px-3 py-2 text-sm", section === x ? "border-accent font-medium text-accent" : "border-transparent text-muted hover:text-ink")}>
+          <button key={x} role="tab" aria-selected={section === x} onClick={() => setSection(x)} className={cx("relative -mb-px px-3 py-2 text-sm transition-colors", section === x ? "font-medium text-accent" : "text-muted hover:text-ink")}>
             {x}{x === "Evidence" && <span className="num ml-1 text-[11px]">{d.evidence.length}</span>}{x === "Hypotheses" && <span className="num ml-1 text-[11px]">{d.hypotheses.length}</span>}
+            {section === x && <motion.span layoutId="inv-tab" className="absolute inset-x-1 -bottom-px h-0.5 rounded-full bg-accent" transition={{ type: "spring", stiffness: 520, damping: 42 }} />}
           </button>
         ))}
       </div>

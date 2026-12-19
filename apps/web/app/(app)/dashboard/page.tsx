@@ -56,8 +56,8 @@ export default function Dashboard() {
       {summary.error && <ErrorState error={summary.error} retry={() => summary.refetch()} />}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
         {!m ? Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-[84px]" />) : (<>
-          <Stat label="Sites reporting" value={fmtNum(m.sites_reporting.value)} sub={`of ${m.sites_reporting.of} active sites · last 14 days`} />
-          <Stat label="Observations" value={fmtNum(m.observations_ingested.value)} sub={m.observations_ingested.synthetic ? `${fmtNum(m.observations_ingested.synthetic as number)} simulated` : "all from real sources"} />
+          <Stat label="Sites reporting" value={Number(m.sites_reporting.value)} sub={`of ${m.sites_reporting.of} active sites · last 14 days`} />
+          <Stat label="Observations" value={Number(m.observations_ingested.value)} sub={m.observations_ingested.synthetic ? `${fmtNum(m.observations_ingested.synthetic as number)} simulated` : "all from real sources"} />
           <Stat label="Signals to review" value={m.signals_requiring_review.value} tone={(m.signals_requiring_review.requires_attention as number) > 0 ? "critical" : undefined} sub={`${m.signals_requiring_review.requires_attention} need attention`} />
           <Stat label="Active investigations" value={m.active_investigations.value} sub={`${m.active_investigations.awaiting_review} awaiting review`} />
           <Stat label="Sampling plans pending" value={m.pending_sampling_recommendations.value} sub="awaiting approval" tone={m.pending_sampling_recommendations.value ? "warning" : undefined} />

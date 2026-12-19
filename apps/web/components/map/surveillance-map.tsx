@@ -26,6 +26,7 @@ export function SurveillanceMap({ points, layers, height = 460, onSelect, fitKey
 
   useEffect(() => {
     let cancelled = false;
+    let cleanupBreathe = () => {};
     (async () => {
       const maplibre = (await import("maplibre-gl")).default;
       if (cancelled || !el.current) return;
@@ -33,6 +34,8 @@ export function SurveillanceMap({ points, layers, height = 460, onSelect, fitKey
       map.current = m;
       m.addControl(new maplibre.NavigationControl({ showCompass: false }), "top-right");
       let fellBack = false;
+      let breatheId = 0;
+      cleanupBreathe = () => cancelAnimationFrame(breatheId);
       m.on("error", (e) => {
         if (!fellBack && !m.isStyleLoaded() && String(e.error?.message ?? "").length) {
           fellBack = true;
@@ -44,13 +47,33 @@ export function SurveillanceMap({ points, layers, height = 460, onSelect, fitKey
         if (m.getSource("pts")) return;
         m.addSource("pts", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
         m.addLayer({ id: "pts-halo", type: "circle", source: "pts", filter: [">", ["get", "emphasis"], 0],
-          paint: { "circle-radius": ["+", 10, ["*", 4, ["get", "emphasis"]]], "circle-color": ["get", "color"], "circle-opacity": 0.15 } });
+          paint: { "circle-radius": ["+", 10, ["*", 4, ["get", "emphasis"]]], "circle-color": ["get", "color"], "circle-opacity": 0 } });
         m.addLayer({ id: "pts", type: "circle", source: "pts", paint: {
           "circle-radius": ["case", ["==", ["get", "layer"], "candidates"], 5, ["==", ["get", "layer"], "sites"], 4, 6.5],
           // Real records are solid; simulated records are hollow (white fill, coloured ring).
           "circle-color": ["case", ["get", "synthetic"], "#ffffff", ["get", "color"]],
           "circle-stroke-color": ["get", "color"], "circle-stroke-width": ["case", ["get", "synthetic"], 2.5, 1.2],
-          "circle-opacity": 0.95 } });
+          "circle-opacity": 0, "circle-stroke-opacity": 0 } });
+        m.setPaintProperty("pts", "circle-opacity-transition", { duration: 600, delay: 0 });
+        m.setPaintProperty("pts", "circle-stroke-opacity-transition", { duration: 600, delay: 0 });
+        m.setPaintProperty("pts-halo", "circle-opacity-transition", { duration: 900, delay: 300 });
+        // Points fade in once; active signals then breathe gently so they are easy to find (off with reduced motion).
+        requestAnimationFrame(() => {
+          m.setPaintProperty("pts", "circle-opacity", 0.95);
+          m.setPaintProperty("pts", "circle-stroke-opacity", 1);
+          m.setPaintProperty("pts-halo", "circle-opacity", 0.15);
+        });
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          const t0 = performance.now();
+          const breathe = (t: number) => {
+            if (!map.current || !m.getLayer("pts-halo")) return;
+            const k = 0.5 + 0.5 * Math.sin(((t - t0) / 1600) * Math.PI * 2);
+            m.setPaintProperty("pts-halo", "circle-radius", ["+", 9 + 4 * k, ["*", 4, ["get", "emphasis"]]]);
+            if (t - t0 > 1200) m.setPaintProperty("pts-halo", "circle-opacity", 0.1 + 0.1 * (1 - k));
+            breatheId = requestAnimationFrame(breathe);
+          };
+          breatheId = requestAnimationFrame(breathe);
+        }
         m.on("click", "pts", (e: MapLayerMouseEvent) => {
           const f = e.features?.[0];
           if (!f) return;
@@ -70,6 +93,7 @@ export function SurveillanceMap({ points, layers, height = 460, onSelect, fitKey
     })();
     return () => {
       cancelled = true;
+      cleanupBreathe();
       map.current?.remove();
       map.current = null;
     };

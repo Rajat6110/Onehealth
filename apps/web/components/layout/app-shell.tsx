@@ -55,13 +55,13 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Logo />
           <div className="leading-tight">
             <p className="text-sm font-semibold tracking-tight">OneHealth Sentinel</p>
-            <p className="text-[10px] uppercase tracking-wider text-muted">Surveillance intelligence</p>
+            <p className="text-[11px] text-muted">Surveillance intelligence</p>
           </div>
         </Link>
         <nav className="flex-1 overflow-y-auto px-2 py-3" aria-label="Main">
           {NAV.map((g) => (
             <div key={g.section} className="mb-4">
-              <p className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted">{g.section}</p>
+              <p className="px-2 pb-1 text-[11px] font-medium text-muted">{g.section}</p>
               {g.items.map((it) => {
                 const active = pathname === it.href || pathname.startsWith(it.href + "/");
                 return (
