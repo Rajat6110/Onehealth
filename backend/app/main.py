@@ -57,7 +57,32 @@ def create_app() -> FastAPI:
     app.include_router(health)
     app.include_router(health, prefix="/api/v1")
     app.include_router(v1_router, prefix="/api/v1")
+    if settings.demo_autoload:
+        @app.on_event("startup")
+        def _autoload_demo() -> None:
+            import threading
+
+            threading.Thread(target=_load_demo_in_background, name="demo-autoload", daemon=True).start()
+
     return app
+
+
+def _load_demo_in_background() -> None:
+    """Seed and load the synthetic scenario without blocking the port from opening (used by hosted demos)."""
+    import logging
+
+    from app.db.session import SessionLocal
+    from app.services.demo import load_demo
+    from app.services.seed import run_seed
+
+    log = logging.getLogger("sentinel.autoload")
+    try:
+        with SessionLocal() as db:
+            org = run_seed(db)
+            if org is not None:
+                log.info("demo autoload: %s", load_demo(db, org, run_agents=True))
+    except Exception:  # pragma: no cover - logged for the operator
+        log.exception("demo autoload failed")
 
 
 app = create_app()

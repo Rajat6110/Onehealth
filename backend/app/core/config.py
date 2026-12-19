@@ -40,6 +40,8 @@ class Settings(BaseSettings):
     min_group_size: int = 5
 
     seed_demo_data: bool = True
+    # Load the synthetic demonstration scenario in a background thread after the API starts (single-container demos).
+    demo_autoload: bool = False
     demo_password: str | None = None
 
     @model_validator(mode="after")
