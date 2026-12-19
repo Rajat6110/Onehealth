@@ -85,21 +85,21 @@ export function AppShell({ children }: { children: ReactNode }) {
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-20 flex flex-wrap items-center gap-2 border-b border-line bg-surface/95 px-4 py-2 backdrop-blur">
-          <div className="mr-2 min-w-0">
+          <div className="mr-2 min-w-0 max-w-[220px]">
             <p className="truncate text-xs text-muted">Workspace</p>
-            <p className="truncate text-sm font-medium">{me?.organization.organization_name ?? "…"}</p>
+            <p className="truncate text-sm font-medium" title={me?.organization.organization_name}>{me?.organization.organization_name ?? "…"}</p>
           </div>
           <div className="flex flex-1 flex-wrap items-center gap-2">
-            <Select label="Location" className="h-8 w-44 text-xs" value={f.area} onChange={(v) => set({ area: v })}
+            <Select label="Location" className="h-8 w-40 text-xs" value={f.area} onChange={(v) => set({ area: v })}
               options={[{ value: "", label: "All locations" }, ...(regions.data ?? []).map((r) => ({ value: r.id, label: r.name }))]} />
-            <Select label="Pathogen" className="h-8 w-44 text-xs" value={f.pathogen} onChange={(v) => set({ pathogen: v })}
+            <Select label="Pathogen" className="h-8 w-40 text-xs" value={f.pathogen} onChange={(v) => set({ pathogen: v })}
               options={[{ value: "", label: "All pathogens" }, ...(pathogens.data ?? []).map((p) => ({ value: p.id, label: p.name }))]} />
-            <Select label="Date range" className="h-8 w-36 text-xs" value={f.range} onChange={(v) => set({ range: v })}
+            <Select label="Date range" className="h-8 w-32 text-xs" value={f.range} onChange={(v) => set({ range: v })}
               options={[{ value: "all", label: "All dates" }, { value: "4w", label: "Last 4 weeks" }, { value: "12w", label: "Last 12 weeks" }, { value: "26w", label: "Last 26 weeks" }, { value: "52w", label: "Last 52 weeks" }]} />
           </div>
           {summary.data?.has_synthetic_data && (
-            <span className="hidden items-center gap-1 rounded border border-synthetic/25 bg-synthetic-soft px-2 py-1 text-[11px] font-medium text-synthetic lg:inline-flex">
-              <FlaskConical className="h-3 w-3" aria-hidden /> Workspace contains simulated data
+            <span className="hidden items-center gap-1 rounded border border-synthetic/25 bg-synthetic-soft px-2 py-1 text-[11px] font-medium text-synthetic lg:inline-flex" title="This workspace contains simulated data">
+              <FlaskConical className="h-3 w-3" aria-hidden /> Simulated data
             </span>
           )}
           <Link href="/alerts" className="relative rounded-md p-2 text-muted hover:bg-canvas" aria-label={`Alerts, ${summary.data?.unread_alerts ?? 0} unread`}>

@@ -69,7 +69,7 @@ export default function Dashboard() {
         <Card className="mt-4"><EmptyState title="No observations yet" body="Load the synthetic demonstration dataset, upload aggregated data or connect the CDC wastewater source to begin."
           action={<Link className="text-sm font-medium text-accent hover:underline" href="/data-sources">Go to the data observatory →</Link>} /></Card>
       ) : (
-        <div className="mt-4 grid gap-4 xl:grid-cols-[1fr_380px]">
+        <div className="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1fr)_380px]">
           <Card title="Geographic surveillance" subtitle="Latest observation per site and stream. Click a point for details." bodyClassName="p-2">
             <SurveillanceMap points={points} height={500} fitKey={`${f.area}${f.pathogen}`}
               layers={["wastewater", "clinical", "animal", "environmental", "genomic", "signals", "sites"]} defaultHidden={["sites"]}

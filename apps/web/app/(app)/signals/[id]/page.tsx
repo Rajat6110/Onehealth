@@ -48,7 +48,7 @@ export default function SignalDetail() {
       <PageHeader eyebrow={`Signal ${s.code}`} title={`${titleCase(s.observation_type)} anomaly · ${s.pathogen_name ?? "unspecified pathogen"} · ${s.geographic_area_name}`}
         description={`${s.site_name ?? ""} — window ${fmtDate(s.window_start)} to ${fmtDate(s.window_end)}. Statistical anomaly only; requires review.`}
         actions={<><OriginBadge synthetic={s.is_synthetic} /><StatusBadge status={s.status} /></>} />
-      <div className="grid gap-4 xl:grid-cols-[1fr_360px]">
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
         <div className="space-y-4">
           <Card title="Signal summary">
             <div className="grid grid-cols-2 gap-4 md:grid-cols-4">

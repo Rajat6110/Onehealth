@@ -25,7 +25,7 @@ function Section({ name, value }: { name: string; value: unknown }) {
         <ul className="space-y-1 text-sm">{value.slice(0, 60).map((v, i) => <li key={i} className="rounded bg-canvas px-2 py-1 text-xs">{typeof v === "object" && v ? Object.entries(v as Record<string, unknown>).map(([k, x]) => `${k}: ${typeof x === "object" ? JSON.stringify(x) : String(x)}`).join(" · ") : String(v)}</li>)}</ul>
       ) : typeof value === "object" && value ? (
         <dl className="space-y-1 text-sm">{Object.entries(value as Record<string, unknown>).map(([k, v]) => (
-          <div key={k} className="grid grid-cols-[180px_1fr] gap-2"><dt className="text-muted">{titleCase(k)}</dt><dd className="min-w-0 break-words text-xs">{typeof v === "object" ? <pre className="whitespace-pre-wrap font-mono text-[11px]">{JSON.stringify(v, null, 1)}</pre> : String(v ?? "—")}</dd></div>))}</dl>
+          <div key={k} className="grid grid-cols-[180px_minmax(0,1fr)] gap-2"><dt className="text-muted">{titleCase(k)}</dt><dd className="min-w-0 break-words text-xs">{typeof v === "object" ? <pre className="whitespace-pre-wrap font-mono text-[11px]">{JSON.stringify(v, null, 1)}</pre> : String(v ?? "—")}</dd></div>))}</dl>
       ) : <p className="text-sm">{String(value ?? "—")}</p>}
     </div>
   );
@@ -51,7 +51,7 @@ function ReportsInner() {
   return (
     <>
       <PageHeader eyebrow="Reports" title="Reports" description="Reports are generated as drafts from stored evidence and model outputs. AI-written text is labelled, and only a reviewer can mark a report approved. Nothing is published automatically." />
-      <div className="grid gap-4 xl:grid-cols-[360px_1fr]">
+      <div className="grid gap-4 xl:grid-cols-[360px_minmax(0,1fr)]">
         <div className="space-y-4">
           {can("reports:create") && (
             <Card title="Generate a report">

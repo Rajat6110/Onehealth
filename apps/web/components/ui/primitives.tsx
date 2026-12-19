@@ -156,11 +156,18 @@ export function Field({ label, children, hint }: { label: string; children: Reac
 
 export const inputCls = "h-9 w-full rounded-md border border-line bg-surface px-2.5 text-sm text-ink placeholder:text-muted/70 focus:border-secondary focus:outline-none";
 
+/** Drop base width/height classes when the caller sets its own, since later classes do not override earlier ones in Tailwind. */
+function withOverrides(base: string, extra?: string): string {
+  if (!extra) return base;
+  const has = (p: string) => extra.split(/\s+/).some((c) => c.startsWith(p));
+  return base.split(" ").filter((c) => !((c.startsWith("w-") && has("w-")) || (c.startsWith("h-") && has("h-")))).join(" ");
+}
+
 export function Select({ value, onChange, options, label, className }: {
   value: string; onChange: (v: string) => void; options: { value: string; label: string }[]; label: string; className?: string;
 }) {
   return (
-    <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value)} className={cx(inputCls, "pr-7", className)}>
+    <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value)} className={cx(withOverrides(inputCls, className), "pr-7", className)}>
       {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
     </select>
   );

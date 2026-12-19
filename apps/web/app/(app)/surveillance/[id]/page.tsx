@@ -12,7 +12,7 @@ type Detail = Observation & { raw_source_record: Record<string, unknown>; relate
   investigations: { id: string; code: string; title: string; status: string }[] };
 
 function KV({ k, v }: { k: string; v: React.ReactNode }) {
-  return (<div className="grid grid-cols-[150px_1fr] gap-2 border-b border-line/60 py-1.5 text-sm last:border-0"><dt className="text-muted">{k}</dt><dd className="min-w-0 break-words">{v ?? "—"}</dd></div>);
+  return (<div className="grid grid-cols-[150px_minmax(0,1fr)] gap-2 border-b border-line/60 py-1.5 text-sm last:border-0"><dt className="text-muted">{k}</dt><dd className="min-w-0 break-words">{v ?? "—"}</dd></div>);
 }
 
 function MiniList({ items }: { items: Observation[] }) {

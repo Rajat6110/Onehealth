@@ -69,7 +69,7 @@ export default function SourceDetailPage() {
               {[["Connector", src.connector_type], ["Homepage", src.homepage_url ? <a href={src.homepage_url} target="_blank" rel="noreferrer" className="text-secondary hover:underline">{src.homepage_url}</a> : "—"],
                 ["Licence", src.license], ["Update frequency", src.update_frequency], ["Reliability score", src.reliability_score.toFixed(2)],
                 ["Dependency group", src.dependency_group ?? "—"], ["Records", fmtNum(src.observation_count ?? 0)], ["Last attempt", fmtDate(src.last_attempt_at, true)], ["Last success", fmtDate(src.last_success_at, true)]].map(([k, v]) => (
-                <div key={String(k)} className="grid grid-cols-[150px_1fr] gap-2"><dt className="text-muted">{k}</dt><dd className="break-words">{v ?? "—"}</dd></div>))}
+                <div key={String(k)} className="grid grid-cols-[150px_minmax(0,1fr)] gap-2"><dt className="text-muted">{k}</dt><dd className="break-words">{v ?? "—"}</dd></div>))}
             </dl>
             {src.last_error && <p className="mt-3 rounded bg-critical-soft px-2 py-1.5 text-xs text-critical">Last error: {src.last_error}</p>}
             <p className="mt-3 text-[11px] text-muted">Sources sharing a dependency group come from the same upstream provider; evidence fusion never counts them as independent.</p>
@@ -182,7 +182,7 @@ function UploadPanel({ source, onDone }: { source: SourceDetail; onDone: () => v
   }
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[360px_1fr]">
+    <div className="grid gap-4 lg:grid-cols-[360px_minmax(0,1fr)]">
       <Card title="1 · Choose file" subtitle="CSV, TSV, JSON or GeoJSON. Aggregated data only — files with personal identifiers are rejected.">
         <div onDragOver={(e) => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)}
           onDrop={(e) => { e.preventDefault(); setDrag(false); const f = e.dataTransfer.files[0]; if (f) { setFile(f); setPreview(null); } }}

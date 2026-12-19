@@ -59,7 +59,7 @@ export default function SettingsPage() {
         </div>
       )}
       {tab === "users" && (
-        <div className="grid gap-4 xl:grid-cols-[1fr_380px]">
+        <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_380px]">
           <Card title="Members" bodyClassName="p-0">
             {!can("admin:users") ? <p className="p-4 text-sm text-muted">Only administrators can manage users.</p> : members.isLoading ? <div className="p-4"><LoadingRows /></div> : members.error ? <div className="p-4"><ErrorState error={members.error} /></div> : (
               <Table><thead><tr>{["Name", "Email", "Role", "Active", "Joined"].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>

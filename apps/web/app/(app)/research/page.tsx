@@ -65,7 +65,7 @@ export default function ResearchPage() {
     <>
       <PageHeader eyebrow="Model and research laboratory" title="Research lab"
         description="Reproducible experiments on a versioned synthetic benchmark. Each experiment stores its configuration hash; models are registered but never promoted to production without an explicit, audited decision." />
-      <div className="grid gap-4 xl:grid-cols-[360px_1fr]">
+      <div className="grid gap-4 xl:grid-cols-[360px_minmax(0,1fr)]">
         <div className="space-y-4">
           <Card title="New experiment" subtitle={`Benchmark ${bench.data?.version ?? "…"}`}>
             {can("research:run") ? (

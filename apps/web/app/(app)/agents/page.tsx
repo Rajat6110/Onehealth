@@ -45,7 +45,7 @@ export default function AgentsPage() {
         <Stat label="LLM provider" value={<span className="text-base">{ov.data?.llm_provider ?? "…"}</span>} sub={ov.data?.llm_model} />
       </div>
       {ov.data?.llm_note && <p className="mt-3 rounded-md border border-line bg-surface px-3 py-2 text-xs text-muted">{ov.data.llm_note}</p>}
-      <div className="mt-4 grid gap-4 xl:grid-cols-[1fr_420px]">
+      <div className="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1fr)_420px]">
         <Card title="Investigation workflow (LangGraph)" subtitle="Dashed edges are conditional: the coordinator routes only the specialists that have data in scope.">
           <svg viewBox="0 0 840 570" className="h-auto w-full" role="img" aria-label="Agent workflow graph: coordinator routes to specialists, then epidemiology, optional sampling, verification and human review">
             <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9AABB4" /></marker></defs>

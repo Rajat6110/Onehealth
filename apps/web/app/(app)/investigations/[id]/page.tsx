@@ -206,7 +206,7 @@ export default function InvestigationDetail() {
           )}
 
           {section === "Geography" && (
-            <div className="grid gap-4 lg:grid-cols-[1fr_300px]">
+            <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
               <Card title="Signals and sites in scope" subtitle="Trigger area plus neighbours within 60 km" bodyClassName="p-2">
                 <SurveillanceMap points={points} layers={["signals", "sites", "candidates"]} height={440} fitKey={d.code} />
               </Card>
